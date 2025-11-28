@@ -1,0 +1,67 @@
+
+
+alert('Logged in (demo) as: ' + email);
+}
+
+
+return (
+<div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-white">
+<div className="w-full max-w-md bg-white shadow-xl rounded-2xl p-6 mx-4">
+<header className="mb-4 text-center">
+<h1 className="text-2xl font-semibold">KL University — Student Portal</h1>
+<p className="text-sm text-gray-500">Login with your university account</p>
+</header>
+
+
+<form onSubmit={handleSubmit} aria-label="KLU student login form">
+<label className="block mb-2 text-sm font-medium" htmlFor="email">Email</label>
+<input
+id="email"
+name="email"
+type="email"
+value={email}
+onChange={(e) => setEmail(e.target.value)}
+className="w-full mb-3 px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-300"
+placeholder="you@student.klu.edu"
+aria-required="true"
+/>
+
+
+<label className="block mb-2 text-sm font-medium" htmlFor="password">Password</label>
+<input
+id="password"
+name="password"
+type="password"
+value={password}
+onChange={(e) => setPassword(e.target.value)}
+className="w-full mb-3 px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-300"
+placeholder="Enter password"
+aria-required="true"
+/>
+
+
+{error && (
+<div role="alert" className="mb-3 text-sm text-red-600">{error}</div>
+)}
+
+
+<button
+type="submit"
+className="w-full py-2 rounded-lg font-medium shadow-sm disabled:opacity-60"
+disabled={loading}
+>
+{loading ? 'Signing in...' : 'Sign in'}
+</button>
+
+
+<div className="mt-4 text-center text-sm text-gray-500">
+<a href="#" onClick={(e)=>e.preventDefault()} className="underline">Forgot password?</a>
+</div>
+</form>
+
+
+<footer className="mt-6 text-xs text-center text-gray-400">© KL University — Student Portal</footer>
+</div>
+</div>
+);
+}
